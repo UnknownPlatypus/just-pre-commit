@@ -10,9 +10,6 @@ permissions:
 jobs:
   mirror:
     runs-on: ubuntu-latest
-    env:
-      # `just --fmt` formats one file per call: https://github.com/casey/just/issues/1824
-      ENTRY: sh -c 'e=0; for f; do just --fmt --justfile "$f" || e=1; done; exit $e' --
     steps:
       - uses: actions/checkout@v7
       - run: |
@@ -22,5 +19,5 @@ jobs:
           pipx run --spec pre-commit-mirror-maker pre-commit-mirror .
           --language=python --package-name=rust-just --id=just-fmt
           --description="Format justfiles with just --fmt"
-          --entry="$ENTRY" --files-regex='(?i)(^|/)\.?justfile$|\.just$'
+          --entry='just --fmt-files' --files-regex='(?i)(^|/)\.?justfile$|\.just$'
       - run: git push origin HEAD:main --tags
